@@ -5,6 +5,7 @@ import { DrivePad } from '../features/drive';
 import { SurfaceReadout } from '../features/surface';
 import { RaceClock } from '../features/timing';
 import { GhostToggle } from '../features/ghost';
+import { SwapPanel } from '../features/swap';
 import { useRace } from './session';
 const {index,track,controls,car,next,elapsed,racing,status,best,shown,surface,ghost,start,reset}=useRace();
 </script>
@@ -16,5 +17,6 @@ const {index,track,controls,car,next,elapsed,racing,status,best,shown,surface,gh
   <div class="tools"><SurfaceReadout :surface="surface"/><b data-testid="speed">{{Math.round(car.speed*26)}} km/h</b></div>
   <div class="controls"><DrivePad @key="controls.set"/><GhostToggle :available="!!best" :active="shown" @toggle="shown=!shown"/>
     <button @click="start"><TimerReset :size="16"/>{{racing?'重赛':'开始'}}</button></div>
+  <SwapPanel/>
 </main>
 </template>
